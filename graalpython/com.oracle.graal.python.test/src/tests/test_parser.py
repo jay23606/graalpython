@@ -342,6 +342,10 @@ def test_top_level_async_with():
     assert_raise_syntax_error("async with _:\n    pass", "'async with' outside async function")
 
 
+def test_top_level_async_for():
+    assert_raise_syntax_error("async for i in range(1):\n    pass", "'async for' outside function")
+
+
 def test_outside_of_loop_errors():
     assert_raise_syntax_error("break", "'break' outside loop")
     # TODO: parser gives invalid syntax for this one, but should be: "'break' outside loop"
