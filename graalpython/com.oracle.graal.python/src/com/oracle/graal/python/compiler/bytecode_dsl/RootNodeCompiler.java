@@ -4104,10 +4104,10 @@ public final class RootNodeCompiler implements BaseBytecodeDSLVisitor<BytecodeDS
         @Override
         public Void visit(StmtTy.AsyncFor node) {
             if (!scope.isFunction()) {
-                ctx.errorCallback.onError(ErrorType.Syntax, currentLocation, "'async for' outside function");
+                ctx.errorCallback.onError(ErrorType.Syntax, node.getSourceRange(), "'async for' outside function");
             }
             if (scopeType != CompilationScope.AsyncFunction) {
-                ctx.errorCallback.onError(ErrorType.Syntax, currentLocation, "'async for' outside async function");
+                ctx.errorCallback.onError(ErrorType.Syntax, node.getSourceRange(), "'async for' outside async function");
             }
             beginStatement(node, b);
             emitAsyncFor(node.iter, node.target, node.orElse, false, node, (stmtCompiler, n) -> {
